@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عالمي الصغير">
+<title>عالمي الصغير</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Geeza Pro", Tahoma, sans-serif;
+    background: #bfe8ff;
+    color: #17324d;
+    min-height: 100vh;
+    padding: calc(20px + env(safe-area-inset-top)) 16px
+             calc(20px + env(safe-area-inset-bottom));
+  }
+  h1 { text-align: center; font-size: 2.2rem; margin-bottom: 20px; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 520px;
+    margin: auto;
+  }
+  button {
+    font: bold 1.5rem "Geeza Pro", Tahoma, sans-serif;
+    color: #17324d;
+    border: 4px solid #17324d;
+    border-bottom-width: 12px;
+    border-radius: 24px;
+    min-height: 150px;
+    touch-action: manipulation;
+  }
+  button span { display: block; font-size: 3.5rem; }
+  button:active { transform: translateY(6px); border-bottom-width: 6px; }
+  .wide { grid-column: 1 / -1; min-height: 190px; font-size: 2.2rem; }
+  .wide span { font-size: 5rem; }
+  #message { text-align: center; font-size: 1.5rem; margin-top: 20px; min-height: 2em; }
+</style>
+</head>
+<body>
+  <h1>عالمي الصغير ⭐</h1>
+  <div class="grid" id="home"></div>
+  <p id="message" aria-live="polite"></p>
+
+<script>
+  // أقسام التطبيق
+  const sections = [
+    { name: "الحروف",  icon: "أ ب", color: "#ffd84d", say: "هيا نتعلم الحروف" },
+    { name: "الأرقام", icon: "🔢", color: "#ff9f8a", say: "الأرقام، قريباً" },
+    { name: "الجمل",   icon: "💬", color: "#9be38f", say: "الجمل، قريباً" },
+    { name: "الحيوانات", icon: "🦁", color: "#ffbd66", say: "الحيوانات، قريباً" },
+    { name: "الموسيقى", icon: "🎹", color: "#d3b3ff", say: "الموسيقى، قريباً" }
+  ];
+
+  // الصوت
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = "ar-SA";
+    voice.rate = 0.85;
+    speechSynthesis.speak(voice);
+  }
+
+  // رسم الأزرار
+  sections.forEach(function (section, index) {
+    const button = document.createElement("button");
+    if (index === 0) button.className = "wide";
+    button.style.background = section.color;
+    button.innerHTML = "<span>" + section.icon + "</span>" + section.name;
+    button.onclick = function () {
+      speak(section.say);
+      document.getElementById("message").textContent = section.say;
+    };
+    document.getElementById("home").appendChild(button);
+  });
+</script>
+</body>
+</html>
